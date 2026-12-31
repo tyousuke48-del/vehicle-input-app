@@ -1,18 +1,14 @@
 import { NextResponse } from "next/server";
 
-export async function POST(request) {
-  const formData = await request.formData();
-  const file = formData.get("file");
-
-  if (!file || typeof file === "string") {
-    return NextResponse.json({ error: "ファイルが見つかりません。" }, { status: 400 });
-  }
-
+export async function POST() {
   return NextResponse.json({
     ok: true,
-    vin: "ZVW50-1234567",
-    model: "トヨタ プリウス（OCR候補）",
-    remarks: `添付「${file.name}」から抽出された下書きメモです。内容を確認してください。`,
-    message: `「${file.name}」のOCR試行（ダミー）を完了しました。`,
+    mode: "mock",
+    firstRegistration: "平成22年7月（\"22 7月）",
+    vin: "BL5FP-104796",
+    mileage: "29,262 KM",
+    inspectionDate: "",
+    modelName: "アクセラ 15C",
+    notes: "出品番号 30488 / 評価点 4.5 / 室内薄汚れ・バンパー下A・外装小傷有り",
   });
 }
